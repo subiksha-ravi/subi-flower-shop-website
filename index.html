@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Subi Flower Shop</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- jQuery -->
+    <script
+        src="https://code.jquery.com/jquery-3.7.1.min.js">
+    </script>
+
+
+<style>
+
+/* =====================================================
+                    BODY
+===================================================== */
+
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff7fa,
+            #fffdf8
+        );
+
+    color: #555;
+
+}
+
+
+/* =====================================================
+                    NAVBAR
+===================================================== */
+
+.navbar {
+
+    background:
+        linear-gradient(
+            90deg,
+            #8f2d56,
+            #c94f7c,
+            #e58ca9
+        );
+
+    padding: 8px 0;
+
+}
+
+
+.logo {
+
+    width: 85px;
+
+    height: 85px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    background: white;
+
+    padding: 5px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.15);
+
+}
+
+
+.navbar-brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 1.25rem;
+
+}
+
+
+.brand-name {
+
+    color: white;
+
+    font-weight: bold;
+
+    font-family: Georgia, serif;
+
+}
+
+
+.nav-link {
+
+    color: white !important;
+
+    margin-left: 8px;
+
+    transition: 0.3s;
+
+}
+
+
+.nav-link:hover {
+
+    color: #fff4a8 !important;
+
+    transform: translateY(-2px);
+
+}
+
+
+/* =====================================================
+                    WELCOME SECTION
+===================================================== */
+
+.welcome {
+
+    min-height: 620px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+
+    background:
+
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(255,180,210,0.25),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 90% 70%,
+            rgba(255,220,160,0.25),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            135deg,
+            #fff4f8,
+            #fffdf8
+        );
+
+}
+
+
+/* =====================================================
+                DECORATIVE FLOWERS
+===================================================== */
+
+.decor {
+
+    position: absolute;
+
+    font-size: 35px;
+
+    opacity: 0.6;
+
+    animation: floating 4s ease-in-out infinite;
+
+}
+
+
+.decor1 {
+
+    top: 70px;
+
+    left: 8%;
+
+}
+
+
+.decor2 {
+
+    top: 180px;
+
+    right: 8%;
+
+}
+
+
+.decor3 {
+
+    bottom: 70px;
+
+    left: 15%;
+
+}
+
+
+.decor4 {
+
+    bottom: 90px;
+
+    right: 15%;
+
+}
+
+
+@keyframes floating {
+
+    0% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-15px);
+
+    }
+
+    100% {
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+                    WELCOME CONTENT
+===================================================== */
+
+.welcome-content {
+
+    text-align: center;
+
+    max-width: 850px;
+
+    margin: auto;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.small-title {
+
+    display: inline-block;
+
+    background: #fff;
+
+    color: #b52f65;
+
+    padding: 8px 20px;
+
+    border-radius: 30px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 5px 20px rgba(143,45,86,0.08);
+
+}
+
+
+.welcome h1 {
+
+    margin-top: 25px;
+
+    font-family: Georgia, serif;
+
+    font-size: 4rem;
+
+    font-weight: bold;
+
+    line-height: 1.1;
+
+    color: #8f2d56;
+
+}
+
+
+.welcome h1 span {
+
+    color: #d85d89;
+
+}
+
+
+.welcome-text {
+
+    max-width: 650px;
+
+    margin: 20px auto;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    color: #777;
+
+}
+
+
+/* =====================================================
+                    BUTTONS
+===================================================== */
+
+.button-group {
+
+    margin-top: 30px;
+
+}
+
+
+.shop-btn {
+
+    display: inline-block;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8f2d56,
+            #d96b91
+        );
+
+    color: white;
+
+    border: none;
+
+    border-radius: 30px;
+
+    padding: 13px 30px;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+
+}
+
+
+.shop-btn:hover {
+
+    color: white;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 25px rgba(143,45,86,0.25);
+
+}
+
+
+.view-btn {
+
+    display: inline-block;
+
+    margin-left: 10px;
+
+    border: 2px solid #c94f7c;
+
+    color: #8f2d56;
+
+    background: white;
+
+    border-radius: 30px;
+
+    padding: 11px 28px;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+
+}
+
+
+.view-btn:hover {
+
+    background: #8f2d56;
+
+    color: white;
+
+}
+
+
+/* =====================================================
+                    FLOWER LINE
+===================================================== */
+
+.flower-line {
+
+    margin-top: 35px;
+
+    color: #d65b87;
+
+    font-size: 24px;
+
+    letter-spacing: 12px;
+
+}
+
+
+/* =====================================================
+              FEATURE MINI CARDS
+===================================================== */
+
+.features {
+
+    margin-top: 45px;
+
+}
+
+
+.feature-box {
+
+    background: rgba(255,255,255,0.85);
+
+    border-radius: 18px;
+
+    padding: 15px 12px;
+
+    height: 100%;
+
+    box-shadow:
+        0 8px 25px rgba(143,45,86,0.08);
+
+    transition: 0.3s;
+
+}
+
+
+.feature-box:hover {
+
+    transform: translateY(-6px);
+
+}
+
+
+.feature-icon {
+
+    font-size: 25px;
+
+}
+
+
+.feature-box h6 {
+
+    color: #8f2d56;
+
+    font-weight: bold;
+
+    margin-top: 5px;
+
+}
+
+
+.feature-box p {
+
+    font-size: 12px;
+
+    color: #888;
+
+    margin: 0;
+
+}
+
+
+/* =====================================================
+              FLOWER COLLECTION
+===================================================== */
+
+.collection {
+
+    padding: 75px 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fff8fb,
+            #fffdf9
+        );
+
+}
+
+
+.section-title {
+
+    text-align: center;
+
+    color: #8f2d56;
+
+    font-family: Georgia, serif;
+
+    font-weight: bold;
+
+}
+
+
+.section-subtitle {
+
+    text-align: center;
+
+    color: #888;
+
+    margin-bottom: 40px;
+
+}
+
+
+/* =====================================================
+                  FLOWER CARDS
+===================================================== */
+
+.flower-card {
+
+    background: white;
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    height: 100%;
+
+    box-shadow:
+        0 10px 30px rgba(143,45,86,0.10);
+
+    transition: 0.3s;
+
+}
+
+
+.flower-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 18px 40px rgba(143,45,86,0.18);
+
+}
+
+
+.flower-card img {
+
+    width: 100%;
+
+    height: 220px;
+
+    object-fit: contain;
+
+    padding: 10px;
+
+    background: #fffafc;
+
+}
+
+
+.flower-info {
+
+    text-align: center;
+
+    padding: 18px;
+
+}
+
+
+.flower-info h5 {
+
+    color: #8f2d56;
+
+    font-family: Georgia, serif;
+
+    font-weight: bold;
+
+}
+
+
+.flower-info p {
+
+    color: #888;
+
+    font-size: 13px;
+
+}
+
+
+/* =====================================================
+                ADMIN PRODUCTS
+===================================================== */
+
+.admin-section {
+
+    padding: 70px 0;
+
+}
+
+
+.admin-card {
+
+    background: white;
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    height: 100%;
+
+    box-shadow:
+        0 10px 30px rgba(143,45,86,0.10);
+
+    transition: 0.3s;
+
+}
+
+
+.admin-card:hover {
+
+    transform: translateY(-7px);
+
+}
+
+
+.admin-card img {
+
+    width: 100%;
+
+    height: 220px;
+
+    object-fit: contain;
+
+    padding: 10px;
+
+    background: #fffafc;
+
+}
+
+
+.admin-info {
+
+    padding: 20px;
+
+    text-align: center;
+
+}
+
+
+.admin-info h5 {
+
+    color: #8f2d56;
+
+    font-weight: bold;
+
+}
+
+
+.admin-price {
+
+    color: #b52f65;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+}
+
+
+/* =====================================================
+                    MESSAGE
+===================================================== */
+
+.message-box {
+
+    max-width: 850px;
+
+    margin: 20px auto 70px;
+
+    padding: 45px 25px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff0f5,
+            #fff9ed
+        );
+
+    box-shadow:
+        0 12px 35px rgba(143,45,86,0.10);
+
+}
+
+
+.message-box h3 {
+
+    color: #8f2d56;
+
+    font-family: Georgia, serif;
+
+}
+
+
+/* =====================================================
+                    FOOTER
+===================================================== */
+
+footer {
+
+    background:
+        linear-gradient(
+            90deg,
+            #8f2d56,
+            #c94f7c
+        );
+
+    color: white;
+
+    padding: 30px 0;
+
+}
+
+
+/* =====================================================
+                    MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .logo {
+
+        width: 65px;
+
+        height: 65px;
+
+    }
+
+
+    .welcome {
+
+        min-height: 650px;
+
+    }
+
+
+    .welcome h1 {
+
+        font-size: 2.5rem;
+
+    }
+
+
+    .welcome-text {
+
+        font-size: 15px;
+
+    }
+
+
+    .view-btn {
+
+        margin-left: 0;
+
+        margin-top: 10px;
+
+    }
+
+
+    .flower-line {
+
+        letter-spacing: 5px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+                    NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand"
+           href="index.html">
+
+            <!-- YOUR LOGO -->
+            <img
+                src="images/logo.png"
+                class="logo"
+                alt="Subi Flower Shop Logo">
+
+            <span class="brand-name">
+                Subi Flower Shop
+            </span>
+
+        </a>
+
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div
+            class="collapse navbar-collapse"
+            id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+
+                    <a class="nav-link active"
+                       href="index.html">
+
+                        Home
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="add-product.html">
+
+                        Add Product
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="products.html">
+
+                        Products
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="offers.html">
+
+                        Offers
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="login.html">
+
+                        Login
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="contact.html">
+
+                        Contact
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+                ATTRACTIVE WELCOME PAGE
+===================================================== -->
+
+<section class="welcome">
+
+
+    <!-- Decorative flowers -->
+
+    <div class="decor decor1">
+        🌸
+    </div>
+
+
+    <div class="decor decor2">
+        🌷
+    </div>
+
+
+    <div class="decor decor3">
+        🌼
+    </div>
+
+
+    <div class="decor decor4">
+        🌺
+    </div>
+
+
+    <div class="container">
+
+        <div class="welcome-content">
+
+
+            <div class="small-title">
+
+                🌷 WELCOME TO OUR FLOWER WORLD 🌷
+
+            </div>
+
+
+            <h1>
+
+                Fresh Flowers,
+
+                <br>
+
+                <span>
+                    Beautiful Moments
+                </span>
+
+            </h1>
+
+
+            <p class="welcome-text">
+
+                Discover a beautiful collection of fresh flowers
+                carefully chosen to make your special moments
+                more colourful, joyful and memorable. 💕
+
+            </p>
+
+
+            <div class="button-group">
+
+                <a
+                    href="products.html"
+                    class="shop-btn">
+
+                    🌸 Explore Flowers
+
+                </a>
+
+
+                <a
+                    href="offers.html"
+                    class="view-btn">
+
+                    ✨ View Offers
+
+                </a>
+
+            </div>
+
+
+            <div class="flower-line">
+
+                🌸 🌷 🌼 🌺 🌸
+
+            </div>
+
+
+
+            <!-- SMALL FEATURE CARDS -->
+
+            <div class="features">
+
+                <div class="row g-3">
+
+
+                    <div class="col-lg-4 col-md-4 col-12">
+
+                        <div class="feature-box">
+
+                            <div class="feature-icon">
+                                🌷
+                            </div>
+
+                            <h6>
+                                Fresh Flowers
+                            </h6>
+
+                            <p>
+                                Beautiful flowers selected with care
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-4 col-md-4 col-12">
+
+                        <div class="feature-box">
+
+                            <div class="feature-icon">
+                                💕
+                            </div>
+
+                            <h6>
+                                Special Moments
+                            </h6>
+
+                            <p>
+                                Flowers for every beautiful occasion
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-4 col-md-4 col-12">
+
+                        <div class="feature-box">
+
+                            <div class="feature-icon">
+                                ✨
+                            </div>
+
+                            <h6>
+                                Lovely Choices
+                            </h6>
+
+                            <p>
+                                Roses, Jasmine, Lotus & Tulips
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                 FLOWER COLLECTION
+===================================================== -->
+
+<section class="collection">
+
+    <div class="container">
+
+        <h2 class="section-title">
+
+            🌸 Our Flower Collection 🌸
+
+        </h2>
+
+
+        <p class="section-subtitle">
+
+            Explore our beautiful collection of fresh flowers
+
+        </p>
+
+
+        <div
+            id="flowerGallery"
+            class="row g-4">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                 ADMIN PRODUCTS
+===================================================== -->
+
+<section class="admin-section">
+
+    <div class="container">
+
+
+        <h2 class="section-title">
+
+            🌺 Latest Products
+
+        </h2>
+
+
+        <p class="section-subtitle">
+
+            Check out our newly added flowers
+
+        </p>
+
+
+        <div
+            id="adminProducts"
+            class="row g-4">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                    MESSAGE
+===================================================== -->
+
+<div class="container">
+
+    <div class="message-box">
+
+        <h3>
+
+            🌸 A Flower for Every Feeling 🌸
+
+        </h3>
+
+
+        <p class="mt-3">
+
+            Flowers bring happiness, love and beautiful memories.
+
+            <br>
+
+            At Subi Flower Shop, we believe every flower
+            has a story to tell. 💕
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+                    FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="container text-center">
+
+        <h5>
+            🌸 Subi Flower Shop
+        </h5>
+
+
+        <p class="mb-1">
+
+            Fresh Flowers • Beautiful Moments
+
+        </p>
+
+
+        <small>
+
+            © 2026 Subi Flower Shop
+
+        </small>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+                    JAVASCRIPT
+===================================================== -->
+
+<script>
+
+$(document).ready(function () {
+
+
+    /* ==========================================
+       FLOWER DATA
+    ========================================== */
+
+    let flowers = [
+
+        {
+            image: "images/rose.jpg",
+            name: "Red Rose",
+            category: "Rose"
+        },
+
+        {
+            image: "images/rose2.jpg",
+            name: "Pink Rose",
+            category: "Rose"
+        },
+
+        {
+            image: "images/rose3.jpg",
+            name: "Orange Rose",
+            category: "Rose"
+        },
+
+        {
+            image: "images/jasmine.jpg",
+            name: "Fresh Jasmine",
+            category: "Jasmine"
+        },
+
+        {
+            image: "images/jasmine2.jpg",
+            name: "White Jasmine",
+            category: "Jasmine"
+        },
+
+        {
+            image: "images/jasmine3.jpg",
+            name: "Jasmine Garland",
+            category: "Jasmine"
+        },
+
+        {
+            image: "images/lotus.jpg",
+            name: "Pink Lotus",
+            category: "Lotus"
+        },
+
+        {
+            image: "images/lotus2.jpg",
+            name: "Beautiful Lotus",
+            category: "Lotus"
+        },
+
+        {
+            image: "images/lotus3.jpg",
+            name: "Mild Pink Lotus",
+            category: "Lotus"
+        },
+
+        {
+            image: "images/tulip.jpg",
+            name: "Purple Tulip",
+            category: "Tulip"
+        },
+
+        {
+            image: "images/tulip2.jpg",
+            name: "Yellow Tulip",
+            category: "Tulip"
+        },
+
+        {
+            image: "images/tulip3.jpg",
+            name: "Pink Tulip",
+            category: "Tulip"
+        }
+
+    ];
+
+
+
+    /* ==========================================
+       GET ADMIN PRODUCTS
+    ========================================== */
+
+    function getAdminProducts() {
+
+        return JSON.parse(
+            localStorage.getItem("subiProducts")
+        ) || [];
+
+    }
+
+
+
+    /* ==========================================
+       DISPLAY FLOWERS
+    ========================================== */
+
+    function displayFlowers() {
+
+        let allFlowers = [
+            ...flowers
+        ];
+
+
+        let adminProducts =
+            getAdminProducts();
+
+
+        adminProducts.forEach(function (product) {
+
+            allFlowers.push({
+
+                image: product.image,
+
+                name: product.name,
+
+                category: product.category,
+
+                description: product.description
+
+            });
+
+        });
+
+
+        $("#flowerGallery").html("");
+
+
+        allFlowers.forEach(function (flower) {
+
+            let description =
+                flower.description ||
+                "Fresh beautiful flowers";
+
+
+            $("#flowerGallery").append(`
+
+                <div
+                    class="col-lg-4 col-md-6 col-12">
+
+                    <div
+                        class="flower-card">
+
+                        <img
+                            src="${flower.image}"
+                            alt="${flower.name}">
+
+                        <div
+                            class="flower-info">
+
+                            <h5>
+                                ${flower.name}
+                            </h5>
+
+                            <p>
+                                ${flower.category}
+                                flowers 🌸
+                            </p>
+
+                            <p class="mt-2">
+                                ${description}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `);
+
+        });
+
+
+        $("#flowerGallery")
+            .hide()
+            .fadeIn(500);
+
+    }
+
+
+
+    /* ==========================================
+       DISPLAY ADMIN PRODUCTS
+    ========================================== */
+
+    function displayAdminProducts() {
+
+        let products =
+            getAdminProducts();
+
+
+        $("#adminProducts").html("");
+
+
+        if (products.length === 0) {
+
+            $("#adminProducts").html(`
+
+                <div class="col-12">
+
+                    <p class="text-center text-muted">
+
+                        🌸 New products will appear here
+                        when added from Admin.
+
+                    </p>
+
+                </div>
+
+            `);
+
+            return;
+
+        }
+
+
+        products.forEach(function (product) {
+
+            $("#adminProducts").append(`
+
+                <div
+                    class="col-lg-4 col-md-6 col-12">
+
+                    <div class="admin-card">
+
+                        <img
+                            src="${product.image}"
+                            alt="${product.name}">
+
+                        <div class="admin-info">
+
+                            <h5>
+                                ${product.name}
+                            </h5>
+
+                            <p class="text-muted small">
+                                ${product.category}
+                            </p>
+
+                            <p class="small">
+                                ${product.description}
+                            </p>
+
+                            <span
+                                class="text-decoration-line-through
+                                       text-muted">
+
+                                ₹${product.price}
+
+                            </span>
+
+                            <span
+                                class="admin-price ms-2">
+
+                                ₹${product.offerPrice}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `);
+
+        });
+
+    }
+
+
+
+    /* ==========================================
+       LOAD PAGE
+    ========================================== */
+
+    displayFlowers();
+
+    displayAdminProducts();
+
+});
+
+</script>
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>

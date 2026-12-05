@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Products | Subi Flower Shop</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
+    <style>
+
+        /* ================= BODY ================= */
+
+        body {
+            background:
+                radial-gradient(circle at top left, #ffe8f0 0%, transparent 35%),
+                radial-gradient(circle at bottom right, #fff0d8 0%, transparent 35%),
+                linear-gradient(135deg, #fff9fb, #fffdf8);
+
+            min-height: 100vh;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            background: linear-gradient(
+                90deg,
+                #8f2d56,
+                #c94f7c,
+                #e58ca9
+            );
+        }
+
+        .navbar-brand {
+            font-size: 1.25rem;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 7px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #fff2a8 !important;
+            transform: translateY(-2px);
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .page-header {
+            text-align: center;
+            padding: 45px 15px 25px;
+        }
+
+        .page-header .flower {
+            font-size: 42px;
+        }
+
+        .page-header h2 {
+            color: #8f2d56;
+            font-weight: bold;
+        }
+
+        .page-header p {
+            color: #777;
+        }
+
+
+        /* ================= SEARCH ================= */
+
+        .search-box {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .search-box input {
+            border-radius: 30px;
+            padding: 12px 20px;
+            border: 1px solid #e5cbd5;
+        }
+
+        .search-box input:focus {
+            border-color: #c94f7c;
+            box-shadow: 0 0 0 0.2rem rgba(201, 79, 124, 0.12);
+        }
+
+
+        /* ================= PRODUCT CARD ================= */
+
+        .product-card {
+            border: none;
+            border-radius: 25px;
+            overflow: hidden;
+
+            background: rgba(255, 255, 255, 0.96);
+
+            box-shadow:
+                0 15px 40px rgba(143, 45, 86, 0.12);
+
+            transition: 0.3s;
+
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 20px 45px rgba(143, 45, 86, 0.18);
+        }
+
+
+        /* ================= IMAGE AREA ================= */
+
+        .slider-area {
+            position: relative;
+            padding: 15px;
+        }
+
+
+        /* ================= FLOWER IMAGE ================= */
+
+        .product-image {
+            width: 100%;
+
+            height: 200px;
+
+            /*
+             contain = full image visible
+             cover   = image gets cropped
+            */
+            object-fit: contain;
+
+            display: block;
+
+            border-radius: 18px;
+
+            background: #fffafc;
+
+            padding: 8px;
+        }
+
+
+        /* ================= SLIDER BUTTONS ================= */
+
+        .slider-btn {
+            position: absolute;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 42px;
+            height: 42px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.95);
+
+            color: #8f2d56;
+
+            font-size: 25px;
+
+            box-shadow:
+                0 5px 15px rgba(0, 0, 0, 0.12);
+
+            z-index: 5;
+
+            transition: 0.3s;
+        }
+
+        .slider-btn:hover {
+            background: #8f2d56;
+
+            color: white;
+
+            transform:
+                translateY(-50%) scale(1.08);
+        }
+
+        .prev-btn {
+            left: 25px;
+        }
+
+        .next-btn {
+            right: 25px;
+        }
+
+
+        /* ================= PRODUCT CONTENT ================= */
+
+        .product-content {
+            text-align: center;
+
+            padding:
+                5px 25px 28px;
+        }
+
+        .product-name {
+            color: #8f2d56;
+
+            font-family: Georgia, serif;
+
+            font-size: 1.6rem;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+        }
+
+        .product-description {
+            color: #777;
+
+            min-height: 45px;
+
+            font-size: 14px;
+        }
+
+        .old-price {
+            color: #999;
+
+            text-decoration: line-through;
+
+            font-size: 15px;
+        }
+
+        .price {
+            color: #b52f65;
+
+            font-size: 23px;
+
+            font-weight: bold;
+
+            margin-left: 8px;
+        }
+
+        .details {
+            color: #777;
+
+            font-size: 13px;
+
+            margin:
+                10px 0 18px;
+        }
+
+
+        /* ================= BUY BUTTON ================= */
+
+        .buy-btn {
+            background:
+                linear-gradient(
+                    90deg,
+                    #8f2d56,
+                    #d96b91
+                );
+
+            color: white;
+
+            border: none;
+
+            border-radius: 25px;
+
+            padding:
+                9px 28px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            color: white;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 20px rgba(143, 45, 86, 0.25);
+        }
+
+
+        /* ================= ADMIN PRODUCTS ================= */
+
+        .admin-product {
+            border: none;
+
+            border-radius: 20px;
+
+            background: white;
+
+            box-shadow:
+                0 10px 30px rgba(143, 45, 86, 0.10);
+
+            overflow: hidden;
+
+            transition: 0.3s;
+
+            height: 100%;
+        }
+
+        .admin-product:hover {
+            transform: translateY(-5px);
+        }
+
+        .admin-product img {
+            width: 100%;
+
+            height: 180px;
+
+            object-fit: contain;
+
+            background: #fffafc;
+
+            padding: 8px;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background:
+                linear-gradient(
+                    90deg,
+                    #8f2d56,
+                    #c94f7c
+                );
+
+            color: white;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 576px) {
+
+            .page-header {
+                padding-top: 30px;
+            }
+
+            .page-header h2 {
+                font-size: 1.6rem;
+            }
+
+            .product-image {
+                height: 180px;
+            }
+
+            .product-name {
+                font-size: 1.45rem;
+            }
+
+            .slider-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 20px;
+            }
+
+            .prev-btn {
+                left: 20px;
+            }
+
+            .next-btn {
+                right: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           href="index.html">
+
+            🌸 Subi Flower Shop
+
+        </a>
+
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div class="collapse navbar-collapse"
+             id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="add-product.html">
+                        Add Product
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active"
+                       href="products.html">
+                        Products
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="offers.html">
+                        Offers
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="login.html">
+                        Login
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="contact.html">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= HEADER ================= -->
+
+<div class="page-header">
+
+    <div class="flower">
+        🌷
+    </div>
+
+    <h2>
+        Our Beautiful Flowers
+    </h2>
+
+    <p>
+        Explore our fresh and beautiful collection 💐
+    </p>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box mt-4">
+
+        <input type="text"
+               id="search"
+               class="form-control"
+               placeholder="🔍 Search flowers...">
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= PRODUCTS ================= -->
+
+<div class="container pb-5">
+
+    <!-- 2 CARDS PER ROW -->
+
+    <div class="row g-4">
+
+
+        <!-- ================= ROSE ================= -->
+
+        <div class="col-lg-6 col-md-6 col-12">
+
+            <div class="card product-card">
+
+                <div class="slider-area">
+
+                    <img id="roseImage"
+                         class="product-image"
+                         src="images/rose.jpg"
+                         alt="Rose">
+
+
+                    <button class="slider-btn prev-btn"
+                            id="rosePrev">
+                        ‹
+                    </button>
+
+
+                    <button class="slider-btn next-btn"
+                            id="roseNext">
+                        ›
+                    </button>
+
+                </div>
+
+
+                <div class="product-content">
+
+                    <div id="roseName"
+                         class="product-name">
+
+                        Red Rose
+
+                    </div>
+
+
+                    <p id="roseDescription"
+                       class="product-description">
+
+                        Beautiful red roses perfect for expressing love.
+
+                    </p>
+
+
+                    <div>
+
+                        <span id="roseOldPrice"
+                              class="old-price">
+                            ₹60
+                        </span>
+
+
+                        <span id="rosePrice"
+                              class="price">
+                            ₹50
+                        </span>
+
+                    </div>
+
+
+                    <div id="roseDetails"
+                         class="details">
+
+                        Fresh red roses • 10 flowers
+
+                    </div>
+
+
+                    <button class="buy-btn">
+                        🌹 Buy Now
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= JASMINE ================= -->
+
+        <div class="col-lg-6 col-md-6 col-12">
+
+            <div class="card product-card">
+
+                <div class="slider-area">
+
+                    <img id="jasmineImage"
+                         class="product-image"
+                         src="images/jasmine.jpg"
+                         alt="Jasmine">
+
+
+                    <button class="slider-btn prev-btn"
+                            id="jasminePrev">
+                        ‹
+                    </button>
+
+
+                    <button class="slider-btn next-btn"
+                            id="jasmineNext">
+                        ›
+                    </button>
+
+                </div>
+
+
+                <div class="product-content">
+
+                    <div id="jasmineName"
+                         class="product-name">
+
+                        Fresh Jasmine
+
+                    </div>
+
+
+                    <p id="jasmineDescription"
+                       class="product-description">
+
+                        Fresh and fragrant jasmine flowers.
+
+                    </p>
+
+
+                    <div>
+
+                        <span id="jasmineOldPrice"
+                              class="old-price">
+                            ₹50
+                        </span>
+
+
+                        <span id="jasminePrice"
+                              class="price">
+                            ₹40
+                        </span>
+
+                    </div>
+
+
+                    <div id="jasmineDetails"
+                         class="details">
+
+                        Fresh jasmine • 100 grams
+
+                    </div>
+
+
+                    <button class="buy-btn">
+                        🌼 Buy Now
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= LOTUS ================= -->
+
+        <div class="col-lg-6 col-md-6 col-12">
+
+            <div class="card product-card">
+
+                <div class="slider-area">
+
+                    <img id="lotusImage"
+                         class="product-image"
+                         src="images/lotus.jpg"
+                         alt="Lotus">
+
+
+                    <button class="slider-btn prev-btn"
+                            id="lotusPrev">
+                        ‹
+                    </button>
+
+
+                    <button class="slider-btn next-btn"
+                            id="lotusNext">
+                        ›
+                    </button>
+
+                </div>
+
+
+                <div class="product-content">
+
+                    <div id="lotusName"
+                         class="product-name">
+
+                        Pink Lotus
+
+                    </div>
+
+
+                    <p id="lotusDescription"
+                       class="product-description">
+
+                        Elegant lotus flowers symbolising peace and purity.
+
+                    </p>
+
+
+                    <div>
+
+                        <span id="lotusOldPrice"
+                              class="old-price">
+                            ₹70
+                        </span>
+
+
+                        <span id="lotusPrice"
+                              class="price">
+                            ₹60
+                        </span>
+
+                    </div>
+
+
+                    <div id="lotusDetails"
+                         class="details">
+
+                        Fresh lotus • 5 flowers
+
+                    </div>
+
+
+                    <button class="buy-btn">
+                        🪷 Buy Now
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= TULIP ================= -->
+
+        <div class="col-lg-6 col-md-6 col-12">
+
+            <div class="card product-card">
+
+                <div class="slider-area">
+
+                    <img id="tulipImage"
+                         class="product-image"
+                         src="images/tulip.jpg"
+                         alt="Tulip">
+
+
+                    <button class="slider-btn prev-btn"
+                            id="tulipPrev">
+                        ‹
+                    </button>
+
+
+                    <button class="slider-btn next-btn"
+                            id="tulipNext">
+                        ›
+                    </button>
+
+                </div>
+
+
+                <div class="product-content">
+
+                    <div id="tulipName"
+                         class="product-name">
+
+                        Red Tulip
+
+                    </div>
+
+
+                    <p id="tulipDescription"
+                       class="product-description">
+
+                        Bright tulips that bring happiness and elegance.
+
+                    </p>
+
+
+                    <div>
+
+                        <span id="tulipOldPrice"
+                              class="old-price">
+                            ₹80
+                        </span>
+
+
+                        <span id="tulipPrice"
+                              class="price">
+                            ₹70
+                        </span>
+
+                    </div>
+
+
+                    <div id="tulipDetails"
+                         class="details">
+
+                        Fresh tulips • 5 flowers
+
+                    </div>
+
+
+                    <button class="buy-btn">
+                        🌷 Buy Now
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= ADMIN PRODUCTS ================= -->
+
+    <div class="mt-5">
+
+        <h3 class="text-center mb-4"
+            style="color:#8f2d56;">
+
+            🌸 Newly Added Products
+
+        </h3>
+
+
+        <div id="adminProducts"
+             class="row g-4">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="text-center py-4">
+
+    <h5>
+        🌸 Subi Flower Shop
+    </h5>
+
+    <p class="mb-0 small">
+        Fresh Flowers • Beautiful Moments 💕
+    </p>
+
+</footer>
+
+
+
+<!-- ================= JQUERY ================= -->
+
+<script>
+
+$(document).ready(function () {
+
+
+    /* ==========================================
+       ROSE PRODUCTS
+       ========================================== */
+
+    let roseProducts = [
+
+        {
+            image: "images/rose.jpg",
+            name: "Red Rose",
+            description:
+                "Beautiful red roses perfect for expressing love.",
+            oldPrice: 360,
+            price: 250,
+            details:
+                "Fresh red roses • 10 flowers"
+        },
+
+        {
+            image: "images/rose2.jpg",
+            name: "Pink Rose",
+            description:
+                "Soft pink roses perfect for special occasions.",
+            oldPrice: 175,
+            price: 160,
+            details:
+                "Fresh pink roses • 10 flowers"
+        },
+
+        {
+            image: "images/rose3.jpg",
+            name: "Orange Rose",
+            description:
+                "Elegant white roses symbolising peace and purity.",
+            oldPrice: 380,
+            price: 265,
+            details:
+                "Fresh white roses • 10 flowers"
+        }
+
+    ];
+
+
+
+    /* ==========================================
+       JASMINE PRODUCTS
+       ========================================== */
+
+    let jasmineProducts = [
+
+        {
+            image: "images/jasmine.jpg",
+            name: "Fresh Jasmine",
+            description:
+                "Fresh and fragrant jasmine flowers.",
+            oldPrice: 450,
+            price: 340,
+            details:
+                "Fresh jasmine • 100 grams"
+        },
+
+        {
+            image: "images/jasmine2.jpg",
+            name: "White Jasmine",
+            description:
+                "Beautiful white jasmine with a lovely fragrance.",
+            oldPrice: 360,
+            price: 248,
+            details:
+                "Fresh jasmine • 150 grams"
+        },
+
+        {
+            image: "images/jasmine3.jpg",
+            name: "Jasmine Garland",
+            description:
+                "Traditional jasmine garland for special occasions.",
+            oldPrice: 180,
+            price: 165,
+            details:
+                "Jasmine garland • 1 piece"
+        }
+
+    ];
+
+
+
+    /* ==========================================
+       LOTUS PRODUCTS
+       ========================================== */
+
+    let lotusProducts = [
+
+        {
+            image: "images/lotus.jpg",
+            name: "Pink Lotus",
+            description:
+                "Elegant lotus flowers symbolising peace and purity.",
+            oldPrice: 270,
+            price: 160,
+            details:
+                "Fresh lotus • 5 flowers"
+        },
+
+        {
+            image: "images/lotus2.jpg",
+            name: "Beautiful Lotus",
+            description:
+                "Beautiful lotus flowers for peaceful moments.",
+            oldPrice: 385,
+            price: 270,
+            details:
+                "Fresh lotus • 5 flowers"
+        },
+
+        {
+            image: "images/lotus3.jpg",
+            name: "mild pink Lotus",
+            description:
+                "Pure white lotus flowers with natural beauty.",
+            oldPrice: 290,
+            price: 275,
+            details:
+                "Fresh lotus • 5 flowers"
+        }
+
+    ];
+
+
+
+    /* ==========================================
+       TULIP PRODUCTS
+       ========================================== */
+
+    let tulipProducts = [
+
+        {
+            image: "images/tulip.jpg",
+            name: "Purple Tulip",
+            description:
+                "Bright tulips that bring happiness and elegance.",
+            oldPrice: 380,
+            price: 270,
+            details:
+                "Fresh tulips • 5 flowers"
+        },
+
+        {
+            image: "images/tulip2.jpg",
+            name: "Yellow Tulip",
+            description:
+                "Lovely pink tulips for cheerful occasions.",
+            oldPrice: 490,
+            price: 278,
+            details:
+                "Fresh pink tulips • 5 flowers"
+        },
+
+        {
+            image: "images/tulip3.jpg",
+            name: "Pink Tulip",
+            description:
+                "Bright yellow tulips filled with happiness.",
+            oldPrice: 395,
+            price: 382,
+            details:
+                "Fresh yellow tulips • 5 flowers"
+        }
+
+    ];
+
+
+
+    /* ==========================================
+       CLOSURE
+       ========================================== */
+
+    function createProductSlider(products) {
+
+        let index = 0;
+
+        return {
+
+            next: function () {
+
+                index++;
+
+                if (index >= products.length) {
+
+                    index = 0;
+
+                }
+
+                return products[index];
+
+            },
+
+
+            previous: function () {
+
+                index--;
+
+                if (index < 0) {
+
+                    index = products.length - 1;
+
+                }
+
+                return products[index];
+
+            }
+
+        };
+
+    }
+
+
+
+    let roseSlider =
+        createProductSlider(roseProducts);
+
+    let jasmineSlider =
+        createProductSlider(jasmineProducts);
+
+    let lotusSlider =
+        createProductSlider(lotusProducts);
+
+    let tulipSlider =
+        createProductSlider(tulipProducts);
+
+
+
+    /* ==========================================
+       UPDATE PRODUCT
+       ========================================== */
+
+    function updateProduct(prefix, product) {
+
+        $("#" + prefix + "Image")
+            .fadeOut(150, function () {
+
+                $(this)
+                    .attr("src", product.image)
+                    .fadeIn(300);
+
+            });
+
+
+        $("#" + prefix + "Name")
+            .text(product.name);
+
+
+        $("#" + prefix + "Description")
+            .text(product.description);
+
+
+        $("#" + prefix + "OldPrice")
+            .text("₹" + product.oldPrice);
+
+
+        $("#" + prefix + "Price")
+            .text("₹" + product.price);
+
+
+        $("#" + prefix + "Details")
+            .text(product.details);
+
+    }
+
+
+
+    /* ==========================================
+       ROSE BUTTONS
+       ========================================== */
+
+    $("#roseNext").click(function () {
+
+        updateProduct(
+            "rose",
+            roseSlider.next()
+        );
+
+    });
+
+
+    $("#rosePrev").click(function () {
+
+        updateProduct(
+            "rose",
+            roseSlider.previous()
+        );
+
+    });
+
+
+
+    /* ==========================================
+       JASMINE BUTTONS
+       ========================================== */
+
+    $("#jasmineNext").click(function () {
+
+        updateProduct(
+            "jasmine",
+            jasmineSlider.next()
+        );
+
+    });
+
+
+    $("#jasminePrev").click(function () {
+
+        updateProduct(
+            "jasmine",
+            jasmineSlider.previous()
+        );
+
+    });
+
+
+
+    /* ==========================================
+       LOTUS BUTTONS
+       ========================================== */
+
+    $("#lotusNext").click(function () {
+
+        updateProduct(
+            "lotus",
+            lotusSlider.next()
+        );
+
+    });
+
+
+    $("#lotusPrev").click(function () {
+
+        updateProduct(
+            "lotus",
+            lotusSlider.previous()
+        );
+
+    });
+
+
+
+    /* ==========================================
+       TULIP BUTTONS
+       ========================================== */
+
+    $("#tulipNext").click(function () {
+
+        updateProduct(
+            "tulip",
+            tulipSlider.next()
+        );
+
+    });
+
+
+    $("#tulipPrev").click(function () {
+
+        updateProduct(
+            "tulip",
+            tulipSlider.previous()
+        );
+
+    });
+
+
+
+    /* ==========================================
+       SEARCH
+       ========================================== */
+
+    $("#search").keyup(function () {
+
+        let value =
+            $(this)
+                .val()
+                .toLowerCase();
+
+
+        $(".product-card").each(function () {
+
+            let text =
+                $(this)
+                    .text()
+                    .toLowerCase();
+
+
+            if (text.includes(value)) {
+
+                $(this).fadeIn(200);
+
+            }
+
+            else {
+
+                $(this).fadeOut(200);
+
+            }
+
+        });
+
+    });
+
+
+
+    /* ==========================================
+       BUY BUTTON
+       ========================================== */
+
+    $(".buy-btn").click(function () {
+
+        let flower =
+            $(this)
+                .closest(".product-card")
+                .find(".product-name")
+                .text();
+
+
+        alert(
+            "🌸 " +
+            flower +
+            " added successfully!"
+        );
+
+    });
+
+
+
+    /* ==========================================
+       ADMIN PRODUCTS
+       ========================================== */
+
+    let products =
+        JSON.parse(
+            localStorage.getItem("subiProducts")
+        ) || [];
+
+
+    products.forEach(function (product) {
+
+        $("#adminProducts").append(`
+
+            <div class="col-lg-6 col-md-6 col-12">
+
+                <div class="admin-product">
+
+                    <img src="${product.image}"
+                         alt="${product.name}">
+
+                    <div class="p-3 text-center">
+
+                        <h5 style="color:#8f2d56;">
+                            ${product.name}
+                        </h5>
+
+                        <p class="small text-muted">
+                            ${product.description}
+                        </p>
+
+                        <span class="text-decoration-line-through text-muted">
+                            ₹${product.price}
+                        </span>
+
+                        <strong class="ms-2"
+                                style="color:#b52f65;">
+                            ₹${product.offerPrice}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `);
+
+    });
+
+
+});
+
+</script>
+
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>
